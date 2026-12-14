@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — UrbanCart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="category">
+<div id="header"></div>
+<main class="page">
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+  <div class="cat-layout">
+    <aside class="filters" id="filters" aria-label="Product filters"></aside>
+    <section>
+      <div class="listing-bar">
+        <h1 id="cat-title">Shop</h1>
+        <div class="listing-tools">
+          <button class="btn btn-ghost sm" id="filter-toggle" type="button">Filters</button>
+          <label class="sr-only" for="sort">Sort products</label>
+          <select id="sort">
+            <option value="new">Sort by Newest</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+      </div>
+      <div class="chips" id="sub-chips"></div>
+      <p class="result-count" id="result-count" role="status"></p>
+      <div class="prod-grid listing" id="cat-grid"></div>
+      <p class="empty" id="cat-empty" hidden>No products match your filters. Try clearing a filter.</p>
+    </section>
+  </div>
+</main>
+<div id="footer"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

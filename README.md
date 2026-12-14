@@ -1,2 +1,5 @@
-# codeaibc-rimsha-urbancart
-urbancart by Rimsha
+# urbancart
+
+Built by **Rimsha** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/rimsha/urbancart/
