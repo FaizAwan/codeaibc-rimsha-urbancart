@@ -3,23 +3,24 @@
 const COLOR_MAP = {
   Black:"#16161a", White:"#ffffff", Grey:"#9ca3af", Beige:"#e7d8c1", Navy:"#1e3a5f",
   Olive:"#6b705c", Red:"#c0392b", Pink:"#e8a0bf", Blue:"#2563eb", Brown:"#8b5e3c",
-  Gold:"#b08d57", Silver:"#c0c0c0", Green:"#2f5233", Cream:"#f5efe0", Charcoal:"#3a3a3e"
+  Gold:"#C6A477", Silver:"#c0c0c0", Green:"#2f5233", Cream:"#f5efe0", Charcoal:"#3a3a3e"
 };
 const SIZES = {
   fashion: ["S","M","L","XL","XXL"],
   shoes: ["6","7","8","9","10","11"],
   one: ["One Size"]
 };
+/* Soft editorial placeholder tones per category (swap for real imagery later) */
 const CATS = [
-  { slug:"fashion", name:"Fashion", emoji:"🧥", grad:["#3a3a3e","#101012"],
+  { slug:"fashion", name:"Fashion", emoji:"🧥", grad:["#e9e5de","#cfc8bc"],
     subs:["Men's Clothing","Women's Clothing","T-Shirts","Shirts","Jeans & Trousers","Dresses","Hoodies & Sweatshirts","Jackets","Traditional Wear"] },
-  { slug:"shoes", name:"Shoes & Sneakers", emoji:"👟", grad:["#5c5148","#241f1a"],
+  { slug:"shoes", name:"Shoes & Sneakers", emoji:"👟", grad:["#e6e1d8","#c4bbaa"],
     subs:["Men's Shoes","Women's Shoes","Sneakers","Casual Shoes","Sports Shoes","Formal Shoes","Sandals & Slippers"] },
-  { slug:"bags", name:"Bags & Accessories", emoji:"👜", grad:["#8f703f","#4a3820"],
+  { slug:"bags", name:"Bags & Accessories", emoji:"👜", grad:["#ece6db","#cbb694"],
     subs:["Backpacks","Handbags","Shoulder Bags","Wallets","Watches","Sunglasses","Belts","Jewelry","Fashion Accessories"] },
-  { slug:"beauty", name:"Beauty & Skincare", emoji:"🧴", grad:["#c9a6a0","#7d5a55"],
+  { slug:"beauty", name:"Beauty & Skincare", emoji:"🧴", grad:["#f0e7e2","#d3bcb2"],
     subs:["Face Wash","Moisturizers","Serums","Sunscreens","Makeup","Lip Care","Hair Care","Beauty Tools"] },
-  { slug:"tech", name:"Mobiles & Technology", emoji:"📱", grad:["#2b3440","#0e1216"],
+  { slug:"tech", name:"Mobiles & Technology", emoji:"📱", grad:["#e4e5e7","#b9bdc4"],
     subs:["Smartphones","Mobile Covers","Chargers","Earbuds","Headphones","Smartwatches","Power Banks","Mobile Accessories","Tech Gadgets"] }
 ];
 function p(id,name,brand,cat,sub,price,old,rating,reviews,colors,sizes,tags){
@@ -33,7 +34,7 @@ const PRODUCTS = [
   p(4,"Floral Midi Dress","Aurelle","fashion","Dresses",6890,9200,4.8,321,["Pink","Cream","Navy"],SIZES.fashion,["trend","new"]),
   p(5,"Heavyweight Pullover Hoodie","NorthLoop","fashion","Hoodies & Sweatshirts",4990,6400,4.6,508,["Charcoal","Olive","Black"],SIZES.fashion,["best"]),
   p(6,"Classic Bomber Jacket","Vantage","fashion","Jackets",9490,12800,4.7,187,["Black","Brown","Olive"],SIZES.fashion,["trend"]),
-  p(7,"Men's Kurta — Cotton Silk","Saanjh","fashion","Traditional Wear",5290,6900,4.5,144,["Cream","Navy","Maroon".replace("Maroon","Brown")],SIZES.fashion,["new"]),
+  p(7,"Men's Kurta — Cotton Silk","Saanjh","fashion","Traditional Wear",5290,6900,4.5,144,["Cream","Navy","Brown"],SIZES.fashion,["new"]),
   p(8,"Women's Embroidered Kurta","Saanjh","fashion","Traditional Wear",6450,8300,4.8,266,["Beige","Green","Pink"],SIZES.fashion,["best"]),
   p(9,"Relaxed Chino Trousers","Denham&Co","fashion","Jeans & Trousers",4190,5400,4.4,158,["Beige","Navy","Olive"],SIZES.fashion,[]),
   p(10,"Linen Summer Shirt","Meridian","fashion","Shirts",3890,4900,4.5,201,["White","Beige","Blue"],SIZES.fashion,["trend"]),
@@ -73,7 +74,7 @@ const PRODUCTS = [
   p(40,"Studio Over-Ear Headphones","NovaTech","tech","Headphones",21990,28000,4.8,764,["Black","Beige"],SIZES.one,["new"]),
   p(41,"FitPulse 2 Smartwatch","Pikewell","tech","Smartwatches",15990,21000,4.5,921,["Black","Silver","Gold"],SIZES.one,["trend"]),
   p(42,"65W GaN Fast Charger","Voltix","tech","Chargers",3490,4600,4.7,1105,["White","Black"],SIZES.one,["best"]),
-  p(43,"Slim Armor Mobile Cover","CaseCraft","tech","Mobile Covers",1490,2100,4.4,1580,["Black","Blue","Clear".replace("Clear","Grey")],SIZES.one,["deal"]),
+  p(43,"Slim Armor Mobile Cover","CaseCraft","tech","Mobile Covers",1490,2100,4.4,1580,["Black","Blue","Grey"],SIZES.one,["deal"]),
   p(44,"20,000mAh Power Bank","Voltix","tech","Power Banks",5990,7800,4.6,1341,["Black","White"],SIZES.one,["best"]),
   p(45,"MagSafe Grip Stand","CaseCraft","tech","Mobile Accessories",2790,3600,4.3,267,["Black","Silver"],SIZES.one,["new"]),
   p(46,"Mini Bluetooth Speaker","Pikewell","tech","Tech Gadgets",4990,6600,4.5,745,["Black","Blue","Red"],SIZES.one,["trend","deal"])

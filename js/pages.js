@@ -4,10 +4,19 @@ const qs = new URLSearchParams(location.search);
 
 /* ---------- HOME ---------- */
 function renderHome(){
-  document.getElementById("home-cats").innerHTML = CATS.map(c => `
-    <a class="cat-tile" href="category.html?cat=${c.slug}">
-      <span class="tile-bg" style="background:linear-gradient(135deg,${c.grad[0]},${c.grad[1]})">${c.emoji}</span>
-      <span class="tile-label">${c.name}<small>${c.subs.length} subcategories</small></span>
+  // Premium category tiles (Men / Women get dedicated tiles)
+  const tiles = [
+    { label:"Men", sub:"Sharp essentials", href:"category.html?cat=fashion&sub=Men's%20Clothing", emoji:"🕴", grad:["#3a3835","#17161a"] },
+    { label:"Women", sub:"New silhouettes", href:"category.html?cat=fashion&sub=Women's%20Clothing", emoji:"👗", grad:["#4a4038","#221d19"] },
+    { label:"Shoes & Sneakers", sub:"Step up", href:"category.html?cat=shoes", emoji:"👟", grad:["#57503f","#26221b"] },
+    { label:"Bags & Accessories", sub:"Carry it well", href:"category.html?cat=bags", emoji:"👜", grad:["#6a5a41","#2e2619"] },
+    { label:"Beauty & Skincare", sub:"Glow routine", href:"category.html?cat=beauty", emoji:"🧴", grad:["#7a5c54","#33241f"] },
+    { label:"Mobiles & Technology", sub:"Everyday tech", href:"category.html?cat=tech", emoji:"📱", grad:["#3a4149","#12151a"] }
+  ];
+  document.getElementById("home-cats").innerHTML = tiles.map(t => `
+    <a class="cat-tile" href="${t.href}">
+      <span class="tile-bg" style="background:linear-gradient(150deg,${t.grad[0]},${t.grad[1]})"><span class="ph-emoji">${t.emoji}</span></span>
+      <span class="tile-label"><h3>${t.label}</h3><span class="tile-explore">Explore Now</span></span>
     </a>`).join("");
   const fill = (id, tag) => {
     document.getElementById(id).innerHTML =
@@ -16,9 +25,9 @@ function renderHome(){
   fill("home-trending","trend"); fill("home-best","best"); fill("home-new","new");
   // deals strip: biggest discounts
   const deals = [...PRODUCTS].sort((a,b) => pct(b) - pct(a)).slice(0, 4);
-  document.getElementById("home-best").insertAdjacentHTML("afterend",
-    `<div class="section"><div class="section-head"><h2>Special Discounts</h2></div><div class="prod-grid" id="home-deals"></div></div>`);
-  document.getElementById("home-deals").innerHTML = deals.map(cardHTML).join("");
+  document.getElementById("home-deals-wrap").innerHTML =
+    `<section class="section"><div class="section-head"><div><p class="section-kicker">While it lasts</p><h2>Special Discounts</h2></div></div>
+     <div class="prod-grid">${deals.map(cardHTML).join("")}</div></section>`;
   document.getElementById("home-testi").innerHTML = TESTIMONIALS.map(t => `
     <article class="testi"><div class="stars">${"★".repeat(t.stars)}${"☆".repeat(5-t.stars)}</div>
       <blockquote>“${t.text}”</blockquote><footer>${t.name}<small>${t.city}</small></footer></article>`).join("");
@@ -168,7 +177,7 @@ function renderProduct(){
       </div>
     </div>
   </div>
-  <div class="section"><div class="section-head"><h2>You May Also Like</h2></div>
+  <div class="section"><div class="section-head"><div><p class="section-kicker">Complete the look</p><h2>You May Also Like</h2></div></div>
     <div class="prod-grid" id="pd-related"></div></div>`;
   // interactions
   main.querySelector("#pd-colors").addEventListener("click", e => {

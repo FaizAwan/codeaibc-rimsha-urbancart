@@ -15,44 +15,63 @@
 <div id="header"></div>
 
 <main>
-  <!-- HERO -->
+  <!-- HERO — full-width cinematic banner -->
   <section class="hero">
-    <div class="hero-inner">
-      <p class="hero-eyebrow">New Season · New Arrivals</p>
-      <h1>Discover Your Style.<br><span>Shop Everything.</span></h1>
-      <p class="hero-sub">Fashion, footwear, bags, beauty &amp; tech — curated from the world's best brands, delivered across Pakistan.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="category.html?cat=fashion">Shop Now</a>
-        <a class="btn btn-ghost" href="category.html?cat=tech">Explore Tech</a>
-      </div>
-      <ul class="hero-stats">
-        <li><strong>50+</strong><span>Brands</span></li>
-        <li><strong>24h</strong><span>Dispatch</span></li>
-        <li><strong>7-day</strong><span>Easy Returns</span></li>
-      </ul>
-    </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="hero-blob b1"></div><div class="hero-blob b2"></div><div class="hero-blob b3"></div>
-      <div class="hero-card hc1">Fashion</div>
-      <div class="hero-card hc2">Sneakers</div>
-      <div class="hero-card hc3">Beauty</div>
-      <div class="hero-card hc4">Tech</div>
+      <div class="hero-shape hs1"></div>
+      <div class="hero-shape hs2"></div>
+      <div class="hero-shape hs3"></div>
+      <div class="hero-frame">
+        <span class="hero-frame-label">Editorial — Autumn Collection</span>
+      </div>
     </div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">New Season Collection</p>
+      <h1>STYLE YOUR<br><em>EVERYDAY.</em></h1>
+      <p class="hero-sub">Fashion, Beauty &amp; Technology — All in One Place.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="category.html?cat=fashion">Shop Now</a>
+        <a class="btn btn-outline-light" href="category.html?cat=tech">Explore Tech</a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Scroll<span></span></div>
   </section>
 
   <!-- CATEGORIES -->
   <section class="section">
     <div class="section-head">
-      <h2>Shop by Category</h2>
+      <div><p class="section-kicker">Curated for you</p><h2>Shop by Category</h2></div>
       <a class="link-arrow" href="category.html?cat=fashion">View all</a>
     </div>
     <div class="cat-grid" id="home-cats"></div>
   </section>
 
   <!-- TRENDING -->
-  <section class="section">
-    <div class="section-head"><h2>Trending Now</h2><a class="link-arrow" href="category.html?cat=fashion">See all</a></div>
+  <section class="section section-grey">
+    <div class="section-head"><div><p class="section-kicker">Most wanted</p><h2>Trending Now</h2></div><a class="link-arrow" href="category.html?cat=fashion">See all</a></div>
     <div class="prod-grid" id="home-trending"></div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="section">
+    <div class="section-head"><div><p class="section-kicker">Just landed</p><h2>New Arrivals</h2></div><a class="link-arrow" href="category.html?cat=beauty">See all</a></div>
+    <div class="prod-grid" id="home-new"></div>
+  </section>
+
+  <!-- MEN'S COLLECTION BANNER -->
+  <section class="section">
+    <div class="split-banner">
+      <div class="split-banner-art" aria-hidden="true">
+        <div class="split-shape ss1"></div><div class="split-shape ss2"></div>
+        <span class="split-frame-label">Lookbook 02 — Tailoring</span>
+      </div>
+      <div class="split-banner-copy">
+        <p class="banner-kicker">The Collection</p>
+        <h2>Men's Essentials,<br>Refined.</h2>
+        <p>Crisp shirting, tailored trousers and layered knits — built on fit, fabric and finish.</p>
+        <a class="btn btn-primary" href="category.html?cat=fashion&sub=Men's%20Clothing">Explore Men's Collection</a>
+      </div>
+    </div>
   </section>
 
   <!-- DEAL BANNER -->
@@ -72,16 +91,13 @@
   </section>
 
   <!-- BEST SELLERS -->
-  <section class="section">
-    <div class="section-head"><h2>Best Sellers</h2><a class="link-arrow" href="category.html?cat=bags">See all</a></div>
+  <section class="section section-grey">
+    <div class="section-head"><div><p class="section-kicker">Loved by thousands</p><h2>Best Sellers</h2></div><a class="link-arrow" href="category.html?cat=bags">See all</a></div>
     <div class="prod-grid" id="home-best"></div>
   </section>
 
-  <!-- NEW ARRIVALS -->
-  <section class="section">
-    <div class="section-head"><h2>New Arrivals</h2><a class="link-arrow" href="category.html?cat=beauty">See all</a></div>
-    <div class="prod-grid" id="home-new"></div>
-  </section>
+  <!-- SPECIAL DISCOUNTS (injected) -->
+  <div id="home-deals-wrap"></div>
 
   <!-- PROMO STRIP -->
   <section class="section">
@@ -94,14 +110,15 @@
   </section>
 
   <!-- TESTIMONIALS -->
-  <section class="section">
-    <div class="section-head"><h2>What Our Customers Say</h2></div>
+  <section class="section section-grey">
+    <div class="section-head"><div><p class="section-kicker">Word of mouth</p><h2>What Our Customers Say</h2></div></div>
     <div class="testi-grid" id="home-testi"></div>
   </section>
 
   <!-- NEWSLETTER -->
   <section class="section">
     <div class="newsletter">
+      <p class="section-kicker">Stay in the loop</p>
       <h2>Join the UrbanCart Club</h2>
       <p>Early access to drops, exclusive offers and 10% off your first order.</p>
       <form id="newsletter-form" novalidate>

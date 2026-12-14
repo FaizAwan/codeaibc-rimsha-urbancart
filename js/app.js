@@ -12,12 +12,11 @@ const stars = r => {
   const full = Math.round(r);
   return "★".repeat(full) + "☆".repeat(5 - full) + `<small>${r.toFixed(1)}</small>`;
 };
-/* Placeholder visual — swap for real product photos when available */
+/* Editorial placeholder visual — swap for real product photography when available */
 function phHTML(p, cls){
   const c = catBySlug(p.cat) || CATS[0];
-  const emoji = { fashion:"🧥", shoes:"👟", bags:"👜", beauty:"🧴", tech:"📱" }[p.cat] || "🛍";
-  return `<div class="ph ${cls||""}" style="background:linear-gradient(135deg,${c.grad[0]},${c.grad[1]})" role="img" aria-label="${p.name} (placeholder image)">
-    <span class="ph-emoji">${emoji}</span></div>`;
+  return `<div class="ph ${cls||""}" style="background:linear-gradient(160deg,${c.grad[0]},${c.grad[1]})" role="img" aria-label="${p.name} (placeholder image)">
+    <span class="ph-emoji">${c.emoji}</span></div>`;
 }
 function toast(msg){
   let t = document.querySelector(".toast");
@@ -55,12 +54,14 @@ function updateBadges(){
   if (c) c.textContent = Cart.count();
   if (w) w.textContent = Wish.ids().length;
 }
-/* ---- Product card ---- */
+/* ---- Product card (premium) ---- */
 function cardHTML(p){
   const on = Wish.ids().includes(p.id) ? "on" : "";
-  const off = p.old > p.price ? `<span class="off">-${pct(p)}%</span>` : "";
+  const isSale = p.old > p.price;
   const flags = (p.tags||[]).includes("deal") ? `<span class="flag sale">Sale</span>` :
     (p.tags||[]).includes("new") ? `<span class="flag new">New</span>` : "";
+  const swatches = (p.colors || []).filter(c => c !== "One Size").slice(0, 4)
+    .map(c => `<span class="swatch-dot" style="background:${COLOR_MAP[c]||"#ccc"}" title="${c}"></span>`).join("");
   return `<article class="card" data-id="${p.id}">
     <div class="card-media">${phHTML(p)}
       <div class="card-badges">${flags}</div>
@@ -72,10 +73,11 @@ function cardHTML(p){
       <span class="card-brand">${p.brand}</span>
       <a class="card-name" href="product.html?id=${p.id}">${p.name}</a>
       <div class="stars">${stars(p.rating)}</div>
-      <div class="price-row"><span class="price">${money(p.price)}</span>
-        ${p.old > p.price ? `<span class="old-price">${money(p.old)}</span>${off}` : ""}</div>
+      ${swatches ? `<div class="swatch-row" aria-label="Available colours">${swatches}</div>` : ""}
+      <div class="price-row"><span class="price ${isSale ? "sale-price" : ""}">${money(p.price)}</span>
+        ${isSale ? `<span class="old-price">${money(p.old)}</span><span class="off">-${pct(p)}%</span>` : ""}</div>
     </div>
-    <button class="btn btn-ghost add-cart" data-add="${p.id}">Add to Cart</button>
+    <button class="btn btn-ghost add-cart" data-add="${p.id}">Quick Add to Cart</button>
   </article>`;
 }
 /* Delegated card actions (works for every page) */
@@ -98,7 +100,7 @@ function renderHeader(){
   const user = UC.user();
   const el = document.getElementById("header");
   el.innerHTML = `
-  <div class="announce">Free delivery on orders over <b>Rs. 5,000</b> · Mid-season sale now live</div>
+  <div class="announce">Free delivery on orders over <b>Rs. 5,000</b> · Mid-season sale — up to 40% off</div>
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
       <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
@@ -115,6 +117,7 @@ function renderHeader(){
         <a href="category.html?cat=tech">Mobiles &amp; Tech</a>
       </div>
       <div class="nav-search">
+        <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr-only" for="q">Search products</label>
         <input id="q" type="search" placeholder="Search products, brands…" autocomplete="off">
         <div class="search-drop" id="search-drop" hidden></div>
