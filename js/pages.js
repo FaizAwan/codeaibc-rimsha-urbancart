@@ -4,18 +4,27 @@ const qs = new URLSearchParams(location.search);
 
 /* ---------- HOME ---------- */
 function renderHome(){
-  // Premium category tiles (Men / Women get dedicated tiles)
+  // Premium category tiles (Men / Women get dedicated tiles) — real photography
   const tiles = [
-    { label:"Men", sub:"Sharp essentials", href:"category.html?cat=fashion&sub=Men's%20Clothing", emoji:"🕴", grad:["#3a3835","#17161a"] },
-    { label:"Women", sub:"New silhouettes", href:"category.html?cat=fashion&sub=Women's%20Clothing", emoji:"👗", grad:["#4a4038","#221d19"] },
-    { label:"Shoes & Sneakers", sub:"Step up", href:"category.html?cat=shoes", emoji:"👟", grad:["#57503f","#26221b"] },
-    { label:"Bags & Accessories", sub:"Carry it well", href:"category.html?cat=bags", emoji:"👜", grad:["#6a5a41","#2e2619"] },
-    { label:"Beauty & Skincare", sub:"Glow routine", href:"category.html?cat=beauty", emoji:"🧴", grad:["#7a5c54","#33241f"] },
-    { label:"Mobiles & Technology", sub:"Everyday tech", href:"category.html?cat=tech", emoji:"📱", grad:["#3a4149","#12151a"] }
+    { label:"Men", sub:"Sharp essentials", href:"category.html?cat=fashion&sub=Men's%20Clothing",
+      img: U("photo-1489987707025-afc232f7bdaf", 900), grad:["#3a3835","#17161a"] },
+    { label:"Women", sub:"New silhouettes", href:"category.html?cat=fashion&sub=Women's%20Clothing",
+      img: U("photo-1483985988355-763728e1935b", 900), grad:["#4a4038","#221d19"] },
+    { label:"Shoes & Sneakers", sub:"Step up", href:"category.html?cat=shoes",
+      img: U("photo-1542291026-7eec264c27ff", 900), grad:["#57503f","#26221b"] },
+    { label:"Bags & Accessories", sub:"Carry it well", href:"category.html?cat=bags",
+      img: U("photo-1553062407-98eeb64c6a62", 900), grad:["#6a5a41","#2e2619"] },
+    { label:"Beauty & Skincare", sub:"Glow routine", href:"category.html?cat=beauty",
+      img: U("photo-1596462502278-27bfdc403348", 900), grad:["#7a5c54","#33241f"] },
+    { label:"Mobiles & Technology", sub:"Everyday tech", href:"category.html?cat=tech",
+      img: U("photo-1511707171634-5f897ff02aa9", 900), grad:["#3a4149","#12151a"] }
   ];
   document.getElementById("home-cats").innerHTML = tiles.map(t => `
     <a class="cat-tile" href="${t.href}">
-      <span class="tile-bg" style="background:linear-gradient(150deg,${t.grad[0]},${t.grad[1]})"><span class="ph-emoji">${t.emoji}</span></span>
+      <span class="tile-bg" style="background:linear-gradient(150deg,${t.grad[0]},${t.grad[1]})">
+        <img src="${t.img}" alt="${t.label} collection" loading="lazy" width="900" height="1000"
+          onerror="this.style.display='none'">
+      </span>
       <span class="tile-label"><h3>${t.label}</h3><span class="tile-explore">Explore Now</span></span>
     </a>`).join("");
   const fill = (id, tag) => {

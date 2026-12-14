@@ -12,11 +12,17 @@ const stars = r => {
   const full = Math.round(r);
   return "★".repeat(full) + "☆".repeat(5 - full) + `<small>${r.toFixed(1)}</small>`;
 };
-/* Editorial placeholder visual — swap for real product photography when available */
+/* Product photo: category image pool (cycles by id) with gradient fallback */
+function productImg(p){
+  const pool = IMG_POOL[p.cat] || IMG_POOL.fashion;
+  return pool[(p.id - 1) % pool.length];
+}
 function phHTML(p, cls){
   const c = catBySlug(p.cat) || CATS[0];
-  return `<div class="ph ${cls||""}" style="background:linear-gradient(160deg,${c.grad[0]},${c.grad[1]})" role="img" aria-label="${p.name} (placeholder image)">
-    <span class="ph-emoji">${c.emoji}</span></div>`;
+  return `<div class="ph ${cls||""}" style="background:linear-gradient(160deg,${c.grad[0]},${c.grad[1]})">
+    <img src="${productImg(p)}" alt="${p.name}" loading="lazy" width="800" height="800"
+      onerror="this.style.display='none'">
+  </div>`;
 }
 function toast(msg){
   let t = document.querySelector(".toast");
@@ -192,7 +198,7 @@ function renderFooter(){
       </ul></div>
     </div>
     <div class="foot-bottom">
-      <span>© ${new Date().getFullYear()} UrbanCart. Demo store — product images are placeholders.</span>
+      <span>© ${new Date().getFullYear()} UrbanCart. Demo store — photography via Unsplash (free license); replace with your own images anytime.</span>
       <span>Prices in PKR · Cash on Delivery available</span>
     </div>
   </footer>`;

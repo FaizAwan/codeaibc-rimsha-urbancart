@@ -15,15 +15,11 @@
 <div id="header"></div>
 
 <main>
-  <!-- HERO — full-width cinematic banner -->
+  <!-- HERO — full-width cinematic banner with editorial photography -->
   <section class="hero">
     <div class="hero-art" aria-hidden="true">
-      <div class="hero-shape hs1"></div>
-      <div class="hero-shape hs2"></div>
-      <div class="hero-shape hs3"></div>
-      <div class="hero-frame">
-        <span class="hero-frame-label">Editorial — Autumn Collection</span>
-      </div>
+      <img class="hero-photo" src="" data-hero alt="Fashion editorial — new season collection" width="1800" height="1200">
+      <div class="hero-overlay"></div>
     </div>
     <div class="hero-inner">
       <p class="hero-eyebrow">New Season Collection</p>
@@ -61,8 +57,8 @@
   <!-- MEN'S COLLECTION BANNER -->
   <section class="section">
     <div class="split-banner">
-      <div class="split-banner-art" aria-hidden="true">
-        <div class="split-shape ss1"></div><div class="split-shape ss2"></div>
+      <div class="split-banner-art">
+        <img class="split-photo" src="" data-menbanner alt="Men's tailoring lookbook" loading="lazy" width="1200" height="900">
         <span class="split-frame-label">Lookbook 02 — Tailoring</span>
       </div>
       <div class="split-banner-copy">
@@ -135,5 +131,10 @@
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 <script src="js/pages.js"></script>
+<script>
+  // Inject hero & banner photography from the data layer
+  document.querySelectorAll("[data-hero]").forEach(img => img.src = HERO_IMG);
+  document.querySelectorAll("[data-menbanner]").forEach(img => img.src = MEN_BANNER_IMG);
+</script>
 </body>
 </html>

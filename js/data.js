@@ -10,7 +10,39 @@ const SIZES = {
   shoes: ["6","7","8","9","10","11"],
   one: ["One Size"]
 };
-/* Soft editorial placeholder tones per category (swap for real imagery later) */
+/* Curated Unsplash photo pools per category (free license) — swap URLs for your own photos anytime */
+const U = (id, w = 900) => `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
+const IMG_POOL = {
+  fashion: [
+    U("photo-1489987707025-afc232f7bdaf"), U("photo-1441984904996-e0b6ba687e04"),
+    U("photo-1521572163474-6864f9cf17ab"), U("photo-1594633312681-425c7b97ccd1"),
+    U("photo-1434389677669-e08b4cac3101"), U("photo-1509631179647-0177331693ae")
+  ],
+  shoes: [
+    U("photo-1542291026-7eec264c27ff"), U("photo-1549298916-b41d501d3772"),
+    U("photo-1560343090-f0409e9271a6"), U("photo-1595950653106-6c9ebd614d3a"),
+    U("photo-1543163521-1bf539c55dd2")
+  ],
+  bags: [
+    U("photo-1553062407-98eeb64c6a62"), U("photo-1548036328-c9fa89d128fa"),
+    U("photo-1584917865442-de89df76afd3"), U("photo-1524592094714-0f0654e20314"),
+    U("photo-1524805444758-089113d48a6d"), U("photo-1511499767150-a48c234f7363")
+  ],
+  beauty: [
+    U("photo-1596462502278-27bfdc403348"), U("photo-1522335789203-aabd1fc54bc9"),
+    U("photo-1571781926291-c477ebfd024b"), U("photo-1620916566398-39f1143ab7be"),
+    U("photo-1631730486572-226d1f595b68")
+  ],
+  tech: [
+    U("photo-1511707171634-5f897ff02aa9"), U("photo-1592750475338-74b7b21085ab"),
+    U("photo-1505740420928-5e560c06d30e"), U("photo-1523275335684-37898b6baf30"),
+    U("photo-1583394835335-acd82e7dba99"), U("photo-1572569511254-d8f925fe2cbb")
+  ]
+};
+/* Editorial photos for hero & banners */
+const HERO_IMG = U("photo-1490481651871-ab68de25d43d", 1800);
+const MEN_BANNER_IMG = U("photo-1516257984-b1b4d70fb4ab", 1200);
+/* Soft editorial fallback tones per category */
 const CATS = [
   { slug:"fashion", name:"Fashion", emoji:"🧥", grad:["#e9e5de","#cfc8bc"],
     subs:["Men's Clothing","Women's Clothing","T-Shirts","Shirts","Jeans & Trousers","Dresses","Hoodies & Sweatshirts","Jackets","Traditional Wear"] },
